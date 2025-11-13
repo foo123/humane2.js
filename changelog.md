@@ -2,9 +2,10 @@
 4.0.0 / 2025-11-13
 ==================
 
-  * themes updated to handle container for multiple msgs
+  * themes simplified and updated to handle container for multiple msgs
   * new `notify` theme
-  * option to show multiple msgs
+  * ability to show multiple (near-)simultaneous msgs
+  * update example page
 
 
 3.2.2 / 2014-12-09

@@ -2,61 +2,48 @@ html,
 body {
     min-height: 100%;
 }
-.humane-container {
+.humane-container-original {
+    position: fixed;
     display: block;
     box-sizing: border-box;
     padding: 0;
     margin: 0;
     border: 0;
-    position: fixed;
     top: 25%;
     left: 25%;
     z-index: 100000;
+    width: 100%;
 }
 .humane,
 .humane-original {
+    box-sizing: border-box;
     position: fixed;
-    -moz-transition: all 0.2s ease-out;
-    -webkit-transition: all 0.2s ease-out;
-    -ms-transition: all 0.2s ease-out;
-    -o-transition: all 0.2s ease-out;
-    transition: all 0.2s ease-out;
+    top: 25%;
+    left: 25%;
+    margin: 0;
     z-index: 100000;
-    filter: progid:DXImageTransform.Microsoft.Alpha(Opacity=100);
+    opacity: 0;
+    transition: all 0.2s ease-out;
+}
+.humane-container-original .humane,
+.humane-container-original .humane-original {
+    position: relative;
+    top: auto;
+    left: auto;
+    margin: 6px 0 0 0;
 }
 .humane,
 .humane-original {
     font-family: Ubuntu, Verdana, sans-serif;
     line-height: 40px;
     font-size: 25px;
-    top: 25%;
-    left: 25%;
-    opacity: 0;
     width: 50%;
     min-height: 40px;
     padding: 10px;
     text-align: center;
     background-color: #000;
     color: #fff;
-    -webkit-border-radius: 15px;
     border-radius: 15px;
-}
-.humane-container .humane,
-.humane-container .humane-original {
-    position: relative;
-    top: auto;
-    left: auto;
-}
-.humane p,
-.humane-original p,
-.humane ul,
-.humane-original ul {
-    margin: 0;
-    padding: 0;
-}
-.humane ul,
-.humane-original ul {
-    list-style: none;
 }
 .humane.humane-original-info,
 .humane-original.humane-original-info {
@@ -85,5 +72,15 @@ body {
 .humane.humane-js-animate:hover,
 .humane-original.humane-original-js-animate:hover {
     opacity: 0.6;
-    filter: progid:DXImageTransform.Microsoft.Alpha(Opacity=60);
+}
+.humane p,
+.humane-original p,
+.humane ul,
+.humane-original ul {
+    margin: 0;
+    padding: 0;
+}
+.humane ul,
+.humane-original ul {
+    list-style: none;
 }

@@ -14,6 +14,7 @@ Setup is simple:
   - Include the theme CSS in your page
   - Include `humane.min.js` in your page
 
+see `index.html` for a demo
 
 ## License
 
