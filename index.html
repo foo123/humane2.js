@@ -1,21 +1,20 @@
 <!doctype html>
 <html lang="en">
 <head>
-<title>humane.js</title>
+<title>humane2.js</title>
 <meta http-equiv="content-type" content="text/html; charset=UTF-8">
 <meta name="viewport" content="width=device-width, minimum-scale=1.0">
 <link href="https://fonts.googleapis.com/css?family=Ubuntu&v2" rel="stylesheet" type="text/css">
 <link href="https://fonts.googleapis.com/css?family=Ubuntu+Mono" rel="stylesheet" type="text/css">
-<link href="https://fonts.googleapis.com/css?family=Cabin+Sketch:700&v2" rel="stylesheet" type="text/css">
 <style type="text/css">
 body {
     font-family: Ubuntu, sans-serif;
-    padding: 80px;
     background: #fefefe;
     color: #343434;
+    margin: 0 auto;
 }
 h1,h3 {
-    font-family: 'Cabin Sketch', serif;
+    font-family: Ubuntu, sans-serif;
     text-shadow: -1px 0px 1px #aaa;
 }
 h1 {
@@ -56,6 +55,19 @@ pre:hover {
 blockquote {
     font-size: 0.8em
 }
+#container {
+    padding: 90px;
+}
+@media all and (max-width:900px) {
+#container {
+    padding: 40px;
+}
+}
+@media all and (max-width:420px) {
+#container {
+    padding: 10px;
+}
+}
 </style>
 <link rel="stylesheet" href="./themes/original.css"/>
 <link rel="stylesheet" href="./themes/bigbox.css"/>
@@ -64,13 +76,13 @@ blockquote {
 <link rel="stylesheet" href="./themes/flatty.css"/>
 <link rel="stylesheet" href="./themes/libnotify.css"/>
 <link rel="stylesheet" href="./themes/notify.css"/>
-<script src="./humane.js"></script>
+<script src="./humane2.js"></script>
 </head>
 <body>
-<h1>humane.js</h1>
+<div id="container">
+<h1>humane2.js</h1>
 <p>
-<strong>A simple, modern, framework-independent, well-tested, unobtrusive, notification system.</strong>
-<br/>Utilizes CSS transitions when available, falls back to JS animation when not. Includes mobile support.
+An alternative version of the <strong>excellent</strong> <a href="https://wavded.github.io/humane-js/" target="_blank">humane.js</a>, a simple, modern, framework-independent, well-tested, unobtrusive, notification system.
 </p>
 
 <h3>Select a theme:
@@ -87,11 +99,12 @@ blockquote {
 
 <p>Click a code sample below to see it in action:</p>
 
-<pre>notifier.info("Record <b>392</b> has been updated")</pre>
-<pre>notifier.success("Record <b>401</b> saved succesfully")</pre>
-<pre>notifier.error("Record <b>502</b> could not be found!")</pre>
+<pre>humane.info("Record <b>392</b> has been updated")</pre>
+<pre>humane.success("Record <b>401</b> saved succesfully")</pre>
+<pre>humane.error("Record <b>502</b> could not be found!")</pre>
 
 <p>For further options see the original <a href="https://wavded.github.io/humane-js/" target="_blank">humane.js demo page</a></p>
+</div>
 
 <div id="humane-container-original" class="humane-container-original"></div>
 <div id="humane-container-bigbox" class="humane-container-bigbox"></div>
@@ -101,24 +114,24 @@ blockquote {
 <div id="humane-container-libnotify" class="humane-container-libnotify"></div>
 <div id="humane-container-notify" class="humane-container-notify"></div>
 <script>
-var notifier;
+var humane;
 const notifiers = {
-'original': humane.create({container: document.getElementById('humane-container-original'), baseCls: 'humane-original'}),
-'bigbox': humane.create({container: document.getElementById('humane-container-bigbox'), baseCls: 'humane-bigbox'}),
-'boldlight': humane.create({container: document.getElementById('humane-container-boldlight'), baseCls: 'humane-boldlight'}),
-'jackedup': humane.create({container: document.getElementById('humane-container-jackedup'), baseCls: 'humane-jackedup'}),
-'flatty': humane.create({container: document.getElementById('humane-container-flatty'), baseCls: 'humane-flatty'}),
-'libnotify': humane.create({container: document.getElementById('humane-container-libnotify'), baseCls: 'humane-libnotify'}),
-'notify': humane.create({container: document.getElementById('humane-container-notify'), baseCls: 'humane-notify'})
+'original': humane2.create({container: document.getElementById('humane-container-original'), baseCls: 'humane-original'}),
+'bigbox': humane2.create({container: document.getElementById('humane-container-bigbox'), baseCls: 'humane-bigbox'}),
+'boldlight': humane2.create({container: document.getElementById('humane-container-boldlight'), baseCls: 'humane-boldlight'}),
+'jackedup': humane2.create({container: document.getElementById('humane-container-jackedup'), baseCls: 'humane-jackedup'}),
+'flatty': humane2.create({container: document.getElementById('humane-container-flatty'), baseCls: 'humane-flatty'}),
+'libnotify': humane2.create({container: document.getElementById('humane-container-libnotify'), baseCls: 'humane-libnotify'}),
+'notify': humane2.create({container: document.getElementById('humane-container-notify'), baseCls: 'humane-notify'})
 };
 function set_theme(theme)
 {
-    notifier = notifiers[theme];
-    if (!notifier.info)
+    humane = notifiers[theme];
+    if (!humane.info)
     {
-        notifier.info = notifier.spawn({addnCls: 'humane-'+theme+'-info'}, true);
-        notifier.success = notifier.spawn({addnCls: 'humane-'+theme+'-success'}, true);
-        notifier.error = notifier.spawn({addnCls: 'humane-'+theme+'-error'}, true);
+        humane.info = humane.spawn({addnCls: 'humane-'+theme+'-info'}, true);
+        humane.success = humane.spawn({addnCls: 'humane-'+theme+'-success'}, true);
+        humane.error = humane.spawn({addnCls: 'humane-'+theme+'-error'}, true);
     }
     return true;
 }
